@@ -78,7 +78,7 @@ with st.expander("💬 In einfachen Worten"):
         """
 Stellen Sie sich eine Lampe mit zwei Schaltern vor. Sie brennt, wenn die Schalter verschieden stehen. Eine einzelne gerade Trennlinie auf einem Plan kann diese Regel nicht darstellen. Ein **mehrschichtiges Netz** hilft: Seine **verdeckten Einheiten** stellen je eine Zwischenfrage, und die letzte Stufe fasst die Antworten zusammen.
 
-Gelernt wird per **Backpropagation**. Das Netz beantwortet einen Fall. Liegt es falsch, wird der Fehler Stufe für Stufe zurückgerechnet. Daraus ergibt sich, wie jeder Regler nachzustellen ist. Die Demo zeigt, wie viele Einheiten dafür nötig sind: Mit null oder einer Einheit gelang es in der Messung nie, mit zwei nur bei einem Teil der Zufallsstarts, mit mehreren fast immer. Überraschend schneidet das Lernverfahren mit Schwung bei gleicher Schrittgröße schlechter ab als das einfache.
+Gelernt wird per **Backpropagation**. Das Netz beantwortet einen Fall. Liegt es falsch, wird der Fehler Stufe für Stufe zurückgerechnet. Daraus ergibt sich, wie jeder Regler nachzustellen ist. Die Demo zeigt, wie viele Einheiten dafür nötig sind: Mit null oder einer Einheit gelang es in der Messung nie, mit zwei nur bei einem Teil der Zufallsstarts, mit mehreren fast immer. Überraschend schneidet das Lernverfahren mit Schwung (Momentum) bei gleicher Schrittgröße schlechter ab als das einfache.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/mlp-backprop-erklaert.html)
         """
@@ -230,13 +230,13 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/mlp-backprop-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind Punkte $x$ der Ebene mit Klassen $y \in \{-1,+1\}$. Gesucht sind Gewichte $W_1, b_1, w_2, b_2$ eines Netzes mit einer tanh-Schicht, sodass das Vorzeichen der Ausgabe $s$ die Klasse trifft. Der Verlust $L = \max(0, -y s)$ ist null, wenn der Punkt richtig liegt.
+**Lesehilfe.** Gegeben sind Punkte $x$ der Ebene mit Klassen $y \in \{-1,+1\}$. Gesucht sind Parameter $W_1, b_1, w_2, b_2$ eines Netzes mit einer tanh-Schicht, sodass das Vorzeichen der Ausgabe $s$ die Klasse trifft. Der Verlust $L = \max(0, -y s)$ ist null, wenn der Punkt richtig liegt.
 
 | Symbol | Bedeutung |
 |---|---|
 | $x$, $y$ | Punkt (zwei Koordinaten) und seine Klasse, $-1$ oder $+1$ |
 | $W_1$, $b_1$ | Gewichte und Verschiebungen der verdeckten Schicht |
-| $h$ | Antworten der verdeckten Einheiten, $h = \tanh(W_1 x + b_1)$ |
+| $h$ | Aktivierungen der verdeckten Einheiten, $h =\tanh(W_1 x + b_1)$ |
 | $w_2$, $b_2$ | Gewichte und Verschiebung des linearen Ausgangs |
 | $s$ | Ausgabe des Netzes, $s = w_2 \cdot h + b_2$; Klasse $+1$ bei $s \ge 0$ |
 | $L$ | Verlust eines Punktes, $\max(0, -y s)$ |

@@ -26,7 +26,7 @@ ab 3 fast immer. Bei 0 verdeckten Einheiten ist ein Gradientenschritt algebraisc
 zur Perceptron-Update-Regel (exakt gleiche Gewichtstrajektorie, geprüft). Eine von Hand
 konstruierte 2-Einheiten-Lösung erreicht 0 Trainingsfehler ganz ohne Training. Überraschung beim
 Optimierer-Vergleich: **Momentum konvergiert bei gleicher Lernrate schlechter als einfaches
-SGD** (0/10 gegen 7/10) – ein konstant-großer Subgradient kombiniert mit hoher Massenträgheit
+SGD** (0/10 gegen 7/10) – ein konstant-großer Subgradient kombiniert mit hohem Momentum
 führt zu Oszillation statt Beschleunigung.
 
 ## Warum dieses Problem
