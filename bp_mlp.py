@@ -2,7 +2,7 @@
 Hand, Perceptron-Criterion-Verlust und drei Optimierern (SGD/Momentum/Adam).
 
 Bei n_hidden=0 ist dies algebraisch IDENTISCH zur klassischen Perceptron-Regel
-aus Stueck 1 (Rosenblatt 1958): der Sub-Gradient von L=max(0,-y*s) bei
+aus Stueck 1: der Sub-Gradient von L=max(0,-y*s) bei
 Fehlklassifikation ist genau -y*x, ein SGD-Schritt damit w <- w + eta*y*x -
 keine Naeherung, sondern dieselbe Formel (siehe tests/test_mlp.py)."""
 from dataclasses import dataclass, field

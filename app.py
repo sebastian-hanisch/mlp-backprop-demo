@@ -78,7 +78,7 @@ with st.expander("💬 In einfachen Worten"):
         """
 Stellen Sie sich eine Lampe mit zwei Schaltern vor. Sie brennt, wenn die Schalter verschieden stehen. Eine einzelne gerade Trennlinie auf einem Plan kann diese Regel nicht darstellen. Ein **mehrschichtiges Netz** hilft: Seine **verdeckten Einheiten** stellen je eine Zwischenfrage, und die letzte Stufe fasst die Antworten zusammen.
 
-Gelernt wird per **Backpropagation**. Das Netz beantwortet einen Fall. Liegt es falsch, wird der Fehler Stufe für Stufe zurückgerechnet. Daraus ergibt sich, wie jeder Regler nachzustellen ist. Die Demo zeigt, wie viele Einheiten dafür nötig sind: Mit null oder einer Einheit gelang es in der Messung nie, mit zwei nur bei einem Teil der Zufallsstarts, mit mehreren fast immer. Überraschend schneidet das Lernverfahren mit Schwung (Momentum) bei gleicher Schrittgröße schlechter ab als das einfache.
+Gelernt wird per **Backpropagation**. Das Netz beantwortet einen Fall. Liegt es falsch, wird der Fehler Stufe für Stufe zurückgerechnet. Daraus ergibt sich, wie jeder Regler nachzustellen ist. Die Demo zeigt, wie viele Einheiten dafür nötig sind: Mit null oder einer Einheit gelang es in der Messung nie, mit zwei nur bei einem Teil der Zufallsstarts, mit 3, 4, 6 und 8 Einheiten in mindestens 29 von 30. Das Lernverfahren mit Schwung (Momentum) schnitt mit zwei Einheiten bei der Schrittgröße 0,1 schlechter ab als das einfache (0 gegen 7 von 10 Läufen), bei 0,02 besser (10 gegen 7).
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/mlp-backprop-erklaert.html)
         """
@@ -190,7 +190,7 @@ st.plotly_chart(viz.build_hidden_sweep_figure(sweep), key="hidden_sweep_chart",
 st.caption(
     "0 und 1 verdeckte Einheiten scheitern **strukturell** (0 % Erfolg über 30 zufällige "
     "Initialisierungen) - wie das Perceptron. Bei 2 Einheiten gelingt es bei einem Teil der "
-    "Initialisierungen (nicht garantiert), ab 3 fast immer."
+    "Initialisierungen (nicht garantiert), mit 3, 4, 6 und 8 Einheiten in mindestens 29 von 30 (500 Epochen, η = 0,5)."
 )
 
 st.subheader("🎯 Hand-konstruierte XOR-Lösung (ohne jedes Training)")
@@ -223,7 +223,7 @@ st.markdown(
     "| Gradienten bleiben gut skaliert | Bei tiefen/rekurrenten Netzen können sie verschwinden "
     "oder explodieren | RNN/LSTM (spätere Stücke) |\n"
     "| Backprop findet eine Lösung | Bei $h=2$ gelingt das nur bei einem Teil der "
-    "Initialisierungen (lokale Minima) | — |\n"
+    "Initialisierungen (9 von 30 bei $\\eta=0{,}5$; bei $\\eta=0{,}1$ waren es 20) | — |\n"
 )
 
 with st.expander("📐 Mathematische Formulierung"):
@@ -250,7 +250,7 @@ with st.expander("📐 Mathematische Formulierung"):
         r"""
 **Vorwärtsdurchlauf:** $h = \tanh(W_1 x + b_1)$, $s = w_2 \cdot h + b_2$ (bei $h=0$: $s=w\cdot x+b$).
 
-**Verlust:** $L = \max(0, -y s)$ (Perceptron-Criterion, Rosenblatt 1958 in Verlustform).
+**Verlust:** $L = \max(0, -y s)$ (Perceptron-Criterion, Bishop 2006, Abschnitt 4.1.7).
 
 **Rückwärtsdurchlauf** (Kettenregel, bei $ys \le 0$): $\partial L/\partial s = -y$,
 $\partial L/\partial w_2 = -y\,h$, $\partial L/\partial h = -y\,w_2$,
@@ -265,7 +265,7 @@ exakt die Perceptron-Regel aus Stück 1, keine Näherung.
 """
     )
     st.metric("Maximaler relativer Fehler", f"{_gradient_check():.2e}")
-    st.markdown("**Optimierer-Vergleich** (SGD/Momentum/Adam, $h=2$, XOR, 10 Seeds):")
+    st.markdown("**Optimierer-Vergleich** (SGD/Momentum/Adam, $h=2$, XOR, 10 Seeds, Lernrate 0,1 unabhängig vom Regler):")
     opt_rows = _optimizer_comparison()
     st.dataframe(
         {"Optimierer": [C.OPTIMIZER_LABELS[r["optimizer"]] for r in opt_rows],
@@ -274,6 +274,7 @@ exakt die Perceptron-Regel aus Stück 1, keine Näherung.
                                            for r in opt_rows]},
         hide_index=True, use_container_width=True,
     )
+    st.caption("Die Rangfolge gilt für diese Lernrate: Bei 0,02 und 0,01 konvergiert Momentum in 10 von 10 Läufen, SGD in 7.")
     st.markdown(
         "**Literatur:** Rumelhart, D. E., Hinton, G. E. & Williams, R. J. (1986). "
         "*Learning representations by back-propagating errors.* Nature, 323(6088), 533–536."

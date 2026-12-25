@@ -34,9 +34,7 @@ def test_claim_handcrafted_xor_solution_is_perfect():
 
 
 def test_claim_optimizer_comparison_momentum_underperforms_sgd():
-    """Echter, nicht-offensichtlicher Befund: bei gleicher Lernrate konvergiert
-    Momentum SCHLECHTER als einfaches SGD (Oszillation durch konstant-grosse
-    Subgradienten + hohe Massentraegheit) - keine Behauptung, gemessen."""
+    """Bei der Lernrate 0,1 konvergiert Momentum seltener als einfaches SGD (die Ursache ist nicht untersucht)."""
     rows = ev.optimizer_comparison()
     by_name = {r["optimizer"]: r for r in rows}
     assert by_name["sgd"]["n_converged"] == 7
@@ -69,3 +67,15 @@ def test_claim_preset_xor_scheitert_never_converges_within_500_epochs():
     out = ev.analyse(settings)
     assert not out["result"].converged
     assert out["result"].epochs == 500
+
+
+def test_claim_optimizer_ranking_depends_on_the_learning_rate():
+    expected = {0.05: (9, 5, 10), 0.02: (7, 10, 9), 0.01: (7, 10, 10)}
+    for eta, counts in expected.items():
+        rows = {r["optimizer"]: r["n_converged"] for r in ev.optimizer_comparison(eta=eta)}
+        assert (rows["sgd"], rows["momentum"], rows["adam"]) == counts, eta
+
+
+def test_claim_two_hidden_units_with_smaller_rate():
+    """README und App: mit η = 0,1 statt 0,5 gelingen 20 statt 9 von 30. Der Wert reagiert auf Rundung (Proben: 19), deshalb ein Band."""
+    assert 17 <= ev.hidden_unit_sweep(sizes=(2,), eta=0.1)[0]["successes"] <= 23
